@@ -94,7 +94,7 @@ To test from source, use Node.js 24 or later.
 npm ci --ignore-scripts
 npm test
 npm run check:server
-npm run build
+npm run package
 ```
 
 Tests run locally. The server check makes anonymous HTTPS requests for schema validation and OAuth discovery. The build writes four archives and SHA-256 checksums to `dist/`. The OpenAI package uses its own OAuth metadata because portable MCP fields are restricted. No release includes credentials or a copy of the hosted editor.

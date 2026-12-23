@@ -34,7 +34,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "check:server": "node scripts/check-server.js",
-    "build": "node scripts/package.js"
+    "package": "node scripts/package.js"
   },
   "devDependencies": {
     "ajv": "8.20.0",
