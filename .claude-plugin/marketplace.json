@@ -1,0 +1,18 @@
+{
+  "name": "dotlatex-plugins",
+  "owner": {
+    "name": "itsrifathridoy"
+  },
+  "plugins": [
+    {
+      "name": "dotlatex",
+      "source": "./plugins/dotlatex",
+      "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ],
+  "metadata": {
+    "description": "Read, edit and compile collaborative LaTeX papers through dotlatex."
+  }
+}

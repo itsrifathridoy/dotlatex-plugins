@@ -1,0 +1,27 @@
+{
+  "name": "dotlatex",
+  "version": "1.0.0",
+  "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
+  "author": {
+    "name": "itsrifathridoy",
+    "url": "https://github.com/itsrifathridoy"
+  },
+  "homepage": "https://dotlatex.com",
+  "repository": "https://github.com/itsrifathridoy/dotlatex-plugins",
+  "license": "UNLICENSED",
+  "keywords": [
+    "latex",
+    "research",
+    "academic-writing",
+    "collaboration",
+    "mcp"
+  ],
+  "mcpServers": {
+    "dotlatex": {
+      "type": "http",
+      "url": "https://dotlatex.com/mcp"
+    }
+  },
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://github.com/itsrifathridoy/dotlatex-plugins/blob/main/DATA.md"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "oauth",
+  "authorizationUrl": "https://dotlatex.com/oauth/authorize",
+  "tokenUrl": "https://dotlatex.com/oauth/token",
+  "registrationUrl": "https://dotlatex.com/oauth/register",
+  "client": {
+    "mode": "dcr"
+  },
+  "resource": "https://dotlatex.com/mcp",
+  "baseScopes": [
+    "papers:read"
+  ]
+}

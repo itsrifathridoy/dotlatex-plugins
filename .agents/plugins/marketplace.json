@@ -1,0 +1,20 @@
+{
+  "name": "dotlatex-plugins",
+  "interface": {
+    "displayName": "dotlatex"
+  },
+  "plugins": [
+    {
+      "name": "dotlatex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dotlatex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

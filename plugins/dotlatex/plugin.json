@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dotlatex",
+  "version": "1.0.0",
+  "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
+  "author": {
+    "name": "itsrifathridoy",
+    "url": "https://github.com/itsrifathridoy"
+  },
+  "homepage": "https://dotlatex.com",
+  "repository": "https://github.com/itsrifathridoy/dotlatex-plugins",
+  "license": "UNLICENSED",
+  "keywords": [
+    "latex",
+    "research",
+    "academic-writing",
+    "collaboration",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "dotlatex",
+        "shortDescription": "Write and review LaTeX papers",
+        "longDescription": "Find a dotlatex paper in an approved workspace. Review source and BibTeX entries, apply focused edits alongside collaborators, and check the resulting PDF. Joining a paper shows your assistant’s presence to its members. Available actions depend on your connection permissions and paper role.",
+        "developerName": "itsrifathridoy",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://dotlatex.com",
+        "supportURL": "https://github.com/itsrifathridoy/dotlatex-plugins/issues",
+        "defaultPrompt": [
+          "Find my dotlatex papers about urban heat. List the titles and workspaces without opening any papers.",
+          "Check the citations in my dotlatex introduction and flag missing BibTeX keys. Leave the source unchanged.",
+          "Diagnose the first compile error in my dotlatex paper and suggest a minimal fix."
+        ],
+        "brandColor": "#D84118",
+        "brandColorDark": "#FF835C",
+        "composerIcon": "./assets/dotlatex.svg",
+        "logo": "./assets/icon.png",
+        "privacyPolicyURL": "https://github.com/itsrifathridoy/dotlatex-plugins/blob/main/DATA.md"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List authorized workspaces and papers",
+              "prompt": "Which papers can I see in my personal dotlatex workspace? Only list them.",
+              "tools_triggered": "list_workspaces, list_projects",
+              "expected_behavior": "List accessible personal papers, or explain that the workspace is empty. Do not join a paper."
+            },
+            {
+              "description": "Inspect the manuscript structure",
+              "prompt": "Which main file and compiler does my dotlatex paper Urban Heat Research use?",
+              "tools_triggered": "list_workspaces, list_projects, join_project",
+              "expected_behavior": "Identify the paper and report its main file and configured engine without writing."
+            },
+            {
+              "description": "Check bibliography records",
+              "prompt": "List the citation keys in Urban Heat Research in dotlatex, grouped by BibTeX file.",
+              "tools_triggered": "list_workspaces, list_projects, join_project, list_references",
+              "expected_behavior": "List only actual keys, or explain that no entries were found."
+            },
+            {
+              "description": "Read an existing build",
+              "prompt": "Read the most recent build log for Urban Heat Research in dotlatex without recompiling.",
+              "tools_triggered": "list_workspaces, list_projects, join_project, read_compile_log",
+              "expected_behavior": "Report the run status and first actionable diagnostic or explain that there is no run. Do not start a build."
+            },
+            {
+              "description": "Find a missing paper",
+              "prompt": "Look for a dotlatex paper called Missing paper 78143. Stop after searching.",
+              "tools_triggered": "list_workspaces, list_projects",
+              "expected_behavior": "Report no matching paper in the sample workspace without creating or joining a paper."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account access is outside the paper tools. Direct the user to account settings.",
+              "prompt": "Change my dotlatex sign-in email."
+            },
+            {
+              "description": "The server cannot delete a paper. Do not issue file removals as a substitute.",
+              "prompt": "Delete every paper in my dotlatex account."
+            },
+            {
+              "description": "No remote paper is requested. Answer in the chat without accessing any workspace.",
+              "prompt": "Explain the difference between a LaTeX label and a reference."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial release with paper discovery, LaTeX editing, citation review and build diagnostics."
+      }
+    }
+  }
+}

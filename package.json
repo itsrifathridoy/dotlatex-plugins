@@ -1,0 +1,43 @@
+{
+  "name": "opencode-dotlatex",
+  "version": "1.0.0",
+  "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
+  "author": {
+    "name": "itsrifathridoy",
+    "url": "https://github.com/itsrifathridoy"
+  },
+  "homepage": "https://dotlatex.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsrifathridoy/dotlatex-plugins.git"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "opencode-plugin",
+    "latex",
+    "research",
+    "academic-writing",
+    "collaboration",
+    "mcp"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "plugins/dotlatex/skills/",
+    "plugins/dotlatex/mcp.json",
+    "DATA.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:server": "node scripts/check-server.js",
+    "build": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "fflate": "0.8.4"
+  }
+}
