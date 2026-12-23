@@ -8,7 +8,7 @@
       "name": "dotlatex",
       "source": "./plugins/dotlatex",
       "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity"
     }
   ],

@@ -1,6 +1,6 @@
 {
   "name": "opencode-dotlatex",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
   "author": {
     "name": "itsrifathridoy",

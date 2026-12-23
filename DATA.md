@@ -10,4 +10,10 @@ These integrations use the remote server at [dotlatex.com](https://dotlatex.com)
 - Edits affect live source and can appear in version history. Notes and messages are visible to their intended collaborators. A suggestion requested only in chat should stay in chat.
 - Visit [AI collaborators](https://dotlatex.com/agents) to review activity or revoke a connection. Removing a plugin locally and revoking a grant are separate actions. Revocation stops future access through that grant. It does not undo earlier edits, remove published messages or erase data the client has received.
 
+## Connection records
+
+dotlatex uses the approving account, client identity, selected permissions and workspaces to authorize each request. Grants last for 24 hours, 7 days or 30 days unless revoked earlier. Activity records identify the tool, paper if applicable, outcome and time. The connection manager displays recent actions. Server cleanup removes activity records older than 30 days and expired or revoked connection records after 30 days. The plugin has no additional storage for paper content.
+
+This cleanup applies to connection records. Paper content, version history, comments, assets and chat remain part of the workspace. Your chosen client and model provider set their own retention periods for data they receive. Check their privacy settings before connecting.
+
 For installation help, open a [support issue](https://github.com/itsrifathridoy/dotlatex-plugins/issues) with your client version and a redacted error. Do not include a manuscript, private link, account details or OAuth parameters in a public issue.

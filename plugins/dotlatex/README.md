@@ -8,6 +8,14 @@ Work on a LaTeX paper with the collaborators who already share it. This plugin c
 /plugin install dotlatex --marketplace itsrifathridoy/dotlatex-plugins
 ```
 
+## Install in Antigravity
+
+```sh
+agy plugin install https://github.com/itsrifathridoy/dotlatex-plugins
+```
+
+In **Plugins → Installed**, select dotlatex and sign in. Try `/dotlatex-paper`, `/dotlatex-review` or `/dotlatex-build` in a new chat. The plugin uses one remote MCP server and has no background hooks.
+
 ## Start with a read-only connection
 
 1. [Install the plugin for your client](https://github.com/itsrifathridoy/dotlatex-plugins#installation). Use a single dotlatex connection.

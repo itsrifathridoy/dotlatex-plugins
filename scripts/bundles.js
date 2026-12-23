@@ -8,6 +8,7 @@ const plugin = 'plugins/dotlatex/';
 export const metadata = load(plugin + 'plugin.json');
 export const connection = load(plugin + 'mcp.json').mcpServers.dotlatex;
 export const auth = load('openai/oauth.json');
+export const antigravity = load('.antigravity-plugin/plugin.json');
 
 // Package only these files. Keep build tools, local settings and test data out of every archive.
 function pick(paths) {
@@ -27,6 +28,9 @@ export function bundles() {
     extensions: { 'com.openai': review },
   };
   const server = { url: connection.url, extensions: { 'com.openai': { auth } } };
+  // The GitHub install shares skills with the other clients. The standalone
+  // archive keeps them at the default path and needs no repository prefix.
+  const { skills: skillDirs, ...google } = antigravity;
   const opencode = load('package.json');
   const { scripts, devDependencies, files, ...runtime } = opencode;
   return {
@@ -34,6 +38,10 @@ export function bundles() {
     'chatgpt-codex': {
       ...base, '.codex-plugin/plugin.json': json(manifest),
       '.mcp.json': json({ mcpServers: { dotlatex: server } }),
+    },
+    antigravity: {
+      ...base, 'plugin.json': json({ ...google, logo: google.logo.slice(plugin.length) }),
+      'mcp_config.json': bytes('mcp_config.json'),
     },
     claude: { ...base, ...pick(['.claude-plugin/plugin.json']) },
     opencode: {

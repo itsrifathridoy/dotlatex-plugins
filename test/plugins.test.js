@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { strFromU8, unzipSync } from 'fflate';
 import plugin from '../index.js';
-import { archive, auth, bundles, connection, metadata } from '../scripts/bundles.js';
+import { antigravity, archive, auth, bundles, connection, metadata } from '../scripts/bundles.js';
 
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const json = buffer => JSON.parse(strFromU8(buffer));
@@ -33,6 +33,25 @@ test('marketplace paths resolve to the same plugin and version', () => {
   assert.deepEqual(manifest.mcpServers.dotlatex, { type: 'http', url: endpoint });
   assert.deepEqual(connection, { type: 'streamable-http', url: endpoint });
   assert.deepEqual(readdirSync(new URL('../plugins/dotlatex/skills/', import.meta.url)).sort(), skillNames);
+});
+
+test('Antigravity installs from GitHub and from its standalone ZIP with the same server and skills', () => {
+  const packaged = bundles().antigravity;
+  const standalone = json(packaged['plugin.json']);
+  const root = read('mcp_config.json');
+  assert.deepEqual(root, { mcpServers: { studio: { serverUrl: endpoint } } });
+  assert.deepEqual(json(packaged['mcp_config.json']), root);
+  assert.equal(antigravity.$schema, 'https://antigravity.google/schemas/v1/plugin.json');
+  assert.equal(antigravity.displayName, metadata.name);
+  assert.equal(antigravity.version, metadata.version);
+  assert.deepEqual(antigravity.author, metadata.author);
+  assert.deepEqual(antigravity.suggestedPrompts, metadata.extensions['com.openai'].interface.defaultPrompt);
+  assert.deepEqual(antigravity.skills, ['./plugins/dotlatex/skills']);
+  assert.equal(standalone.skills, undefined);
+  assert.deepEqual(standalone.suggestedPrompts, antigravity.suggestedPrompts);
+  assert.equal(standalone.logo, 'assets/dotlatex.svg');
+  assert.deepEqual(Buffer.from(packaged[standalone.logo]), readFileSync(new URL('../' + antigravity.logo, import.meta.url)));
+  assert.equal(standalone.version, metadata.version);
 });
 
 test('the OpenCode 1 adapter extends configuration once and respects existing servers', async () => {
@@ -90,11 +109,12 @@ test('ZIPs are reproducible and expose only the intended client files', () => {
     assert.deepEqual(archive(files), zipped);
     const paths = Object.keys(unzipSync(zipped));
     assert.ok(paths.every(path => !path.startsWith('/') && !path.includes('..') &&
-      /^(?:README\.md|DATA\.md|LICENSE|(?:index\.js|package\.json)|(?:\.claude-plugin\/|\.codex-plugin\/)?plugin\.json|\.mcp\.json|assets\/(?:icon\.png|dotlatex\.svg)|(?:plugins\/dotlatex\/)?(?:mcp\.json|skills\/dotlatex-[a-z]+\/SKILL\.md))$/.test(path)), name);
+      /^(?:README\.md|DATA\.md|LICENSE|(?:index\.js|package\.json|mcp_config\.json)|(?:\.claude-plugin\/|\.codex-plugin\/)?plugin\.json|\.mcp\.json|assets\/(?:icon\.png|dotlatex\.svg)|(?:plugins\/dotlatex\/)?(?:mcp\.json|skills\/dotlatex-[a-z]+\/SKILL\.md))$/.test(path)), name);
     const prefix = name === 'opencode' ? 'plugins/dotlatex/' : '';
     for (const id of skillNames) assert.ok(files[prefix + 'skills/' + id + '/SKILL.md']);
     assert.ok(files.LICENSE);
     assert.equal(Boolean(files['index.js']), name === 'opencode');
+    assert.equal(Boolean(files['mcp_config.json']), name === 'antigravity');
   }
   const portable = packages['agent-plugin'];
   assert.deepEqual(json(portable['mcp.json']).mcpServers, { dotlatex: connection });

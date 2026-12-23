@@ -2,7 +2,7 @@
 
 [Download a release](https://github.com/itsrifathridoy/dotlatex-plugins/releases/latest) · [Installation](#installation) · [Privacy](DATA.md)
 
-Read, review and edit a shared LaTeX paper in [dotlatex](https://dotlatex.com) using Claude Code, ChatGPT, Codex, GitHub Copilot or OpenCode. Each integration uses the hosted MCP endpoint and the client’s own OAuth flow. There is no API key to copy or local server to run.
+Read, review and edit a shared LaTeX paper in [dotlatex](https://dotlatex.com) using Claude Code, ChatGPT, Codex, GitHub Copilot, OpenCode or Google Antigravity. Each integration uses the hosted MCP endpoint and the client’s own OAuth flow. There is no API key to copy or local server to run.
 
 > Start with “Show my personal dotlatex paper titles without joining a paper.” Once you find the right title, try “Read the introduction in Urban Heat Research and check for missing citation keys. Keep suggestions in this chat.”
 
@@ -57,7 +57,7 @@ Open `/mcp` in a new session and authorize dotlatex. In VS Code with agent plugi
 For OpenCode 2, install the tagged Git package and restart the client.
 
 ```sh
-opencode plugin add "github:itsrifathridoy/dotlatex-plugins#v1.0.0"
+opencode plugin add "github:itsrifathridoy/dotlatex-plugins#v1.1.0"
 opencode mcp list
 ```
 
@@ -71,11 +71,45 @@ For OpenCode 1.18.29 or later in the 1.x series, download the **OpenCode ZIP** f
 
 Keep the extracted directory together. Check `opencode mcp list` and use `opencode mcp auth dotlatex` on 1.x or select dotlatex under `/mcps` on 2.x. The adapter preserves an existing server named `dotlatex` and avoids a second server at the hosted URL.
 
+### Antigravity
+
+Install directly from GitHub in the [Antigravity CLI](https://antigravity.google/docs/plugins/).
+
+```sh
+agy plugin install https://github.com/itsrifathridoy/dotlatex-plugins
+agy plugin list --json
+```
+
+Look for **dotlatex** with three skills and one MCP server. In the app, open **Plugins → Installed → dotlatex** and sign in when prompted. The server is named `dotlatex_studio`. Start a new conversation and try `/dotlatex-review` with the title of a sample paper.
+
+For a workspace-only installation, extract the **Antigravity ZIP** from [Releases](https://github.com/itsrifathridoy/dotlatex-plugins/releases/latest) so that `.agents/plugins/dotlatex/plugin.json` is at the workspace root. Keep its `skills`, `assets` and `mcp_config.json` together. The ZIP also works with `agy plugin install ./dotlatex` after extraction to a local directory. Use one installation method at a time.
+
+## Connect in Claude
+
+For the [Claude web app](https://claude.ai), users with custom connector access can choose **Add custom connector** in the connector settings, name it **dotlatex** and enter `https://dotlatex.com/mcp`. Leave the client ID and secret empty for dynamic registration. Select **Connect**, sign in on dotlatex.com and verify that the return address belongs to Claude. The same server powers the Claude Code plugin. Choose the plugin for the three guided workflows.
+
 ## Choose access
 
 Approve only the workspaces and actions you need. Reading an existing build or PDF needs read access. A source fix and a new PDF also need edit and compile access. Posting a shared note needs notes access. The paper’s own permissions still apply.
 
 Joining or working on a paper shows the assistant to its members. Edits update the live manuscript. Ask for a draft in chat first if you want to review it. Review or revoke access in [AI collaborators](https://dotlatex.com/agents). Read the [privacy and data use notice](DATA.md).
+
+## What the server can do
+
+The server only offers tools covered by your connection. Your current role on each paper still applies.
+
+| Grant | Examples |
+| --- | --- |
+| Read | List workspaces and titles. Open a paper, inspect its source, search, check references, view saved versions and read previous build output. Opening or working in a paper makes the assistant visible. |
+| Create | Start a new paper in an approved workspace. |
+| Edit | Save a version or update LaTeX files using their current revisions. A conflict requires a fresh read. |
+| Compile | Build the project. Changing the compiler or main file also requires edit access. |
+| Notes | Read, add, reply to and resolve manuscript discussions. |
+| Chat | Read project messages, address collaborators and respond to mentions. |
+| Assets | Inspect supported attachments or add a file up to 2 MiB. |
+| Organize | Move or remove source files with edit access. Asset changes also require asset access. |
+
+To test a setup, list personal titles, select a sample paper and ask for its main filename and first citation key. Check the assistant in the editor and the calls in **AI collaborators**. Revoke the grant and verify that a new request requires authorization.
 
 ## Troubleshooting
 
@@ -86,7 +120,7 @@ Joining or working on a paper shows the assistant to its members. Edits update t
 
 ## Verify a release
 
-[Download the ZIPs and SHA256SUMS](https://github.com/itsrifathridoy/dotlatex-plugins/releases/latest). Use the Agent Plugin ZIP for the portable format, Claude for Claude Code, ChatGPT-Codex for OpenAI import, or OpenCode for a standalone plugin directory. The Git marketplace installs directly from this repository.
+[Download the ZIPs and SHA256SUMS](https://github.com/itsrifathridoy/dotlatex-plugins/releases/latest). Use the Agent Plugin ZIP for the portable format, Claude for Claude Code, ChatGPT-Codex for OpenAI import, OpenCode for a standalone adapter or Antigravity for the native Google format. The Git marketplace installs directly from this repository.
 
 To test from source, use Node.js 24 or later.
 
@@ -97,7 +131,7 @@ npm run check:server
 npm run package
 ```
 
-Tests run locally. The server check makes anonymous HTTPS requests for schema validation and OAuth discovery. The build writes four archives and SHA-256 checksums to `dist/`. The OpenAI package uses its own OAuth metadata because portable MCP fields are restricted. No release includes credentials or a copy of the hosted editor.
+Tests run locally. The server check makes anonymous HTTPS requests for schema validation and OAuth discovery. The build writes five archives and SHA-256 checksums to `dist/`. The OpenAI package uses its own OAuth metadata because portable MCP fields are restricted. Run `agy plugin validate --strict .` at the repository root to check the native Antigravity package. No release includes credentials or a copy of the hosted editor.
 
 [Report an installation problem](https://github.com/itsrifathridoy/dotlatex-plugins/issues) with a client version and redacted error. Keep private paper data out of issues.
 

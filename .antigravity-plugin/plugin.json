@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dotlatex",
+  "displayName": "dotlatex",
+  "version": "1.1.0",
+  "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
+  "logo": "plugins/dotlatex/assets/dotlatex.svg",
+  "suggestedPrompts": [
+    "Find my dotlatex papers about urban heat. List the titles and workspaces without opening any papers.",
+    "Check the citations in my dotlatex introduction and flag missing BibTeX keys. Leave the source unchanged.",
+    "Diagnose the first compile error in my dotlatex paper and suggest a minimal fix."
+  ],
+  "author": {
+    "name": "itsrifathridoy",
+    "url": "https://github.com/itsrifathridoy"
+  },
+  "homepage": "https://dotlatex.com",
+  "repository": "https://github.com/itsrifathridoy/dotlatex-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "latex",
+    "research",
+    "academic-writing",
+    "collaboration",
+    "mcp"
+  ],
+  "skills": [
+    "./plugins/dotlatex/skills"
+  ]
+}

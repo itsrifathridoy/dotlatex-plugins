@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import Ajv from 'ajv/dist/2020.js';
 import mcp from '../plugins/dotlatex/mcp.json' with { type: 'json' };
-import { auth, connection, metadata as manifest } from './bundles.js';
+import { antigravity, auth, connection, metadata as manifest } from './bundles.js';
 
 const origin = 'https://dotlatex.com';
 const metadata = origin + '/.well-known/oauth-protected-resource/mcp';
@@ -23,6 +23,11 @@ for (const [kind, value] of [['plugin', manifest], ['mcp', mcp]]) {
   assert.ok(validate(value), ajv.errorsText(validate.errors));
 }
 console.log('Both portable manifests validate against the Agent Plugins schemas.');
+const googleSchema = 'https://antigravity.google/schemas/v1/plugin.json';
+assert.equal(antigravity.$schema, googleSchema);
+const validate = ajv.compile(await (await get(googleSchema)).json());
+assert.ok(validate(antigravity), ajv.errorsText(validate.errors));
+console.log('The native Antigravity manifest validates against Google’s schema.');
 const challenge = await get(connection.url, 401);
 assert.ok(challenge.headers.get('www-authenticate')?.includes('resource_metadata="' + metadata + '"'));
 const resource = await (await get(metadata)).json();

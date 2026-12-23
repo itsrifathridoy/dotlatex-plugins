@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dotlatex",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work on shared LaTeX papers in dotlatex. Review citations, make revision-checked edits, diagnose builds and inspect PDF pages.",
   "author": {
     "name": "itsrifathridoy",
@@ -94,7 +94,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Initial release with paper discovery, LaTeX editing, citation review and build diagnostics."
+        "release_notes": "Adds Antigravity support and explains the sign-in, review and permission checks for paper workflows."
       }
     }
   }

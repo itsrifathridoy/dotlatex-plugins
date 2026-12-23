@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "studio": {
+      "serverUrl": "https://dotlatex.com/mcp"
+    }
+  }
+}
